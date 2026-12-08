@@ -18,7 +18,8 @@ env:
   GHCR_REGISTRY: ghcr.io
   DOCKERHUB_IMAGE: stritti/clawmetry
 
-# Least-privilege default; the job below adds packages: write for the GHCR push.
+# Least-privilege default; the job below adds packages: write for the GHCR push
+# and contents: write for pushing the version-sync git tag.
 permissions:
   contents: read
 
@@ -31,7 +32,7 @@ jobs:
   build-and-push:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       packages: write
 
     steps:
@@ -121,3 +122,15 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
             CLAWMETRY_VERSION=${{ steps.pypi.outputs.version }}
+
+      - name: Sync git tag with clawmetry version
+        if: steps.check.outputs.exists == 'false' || github.event_name == 'workflow_dispatch'
+        run: |
+          TAG="v${{ steps.pypi.outputs.version }}"
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null 2>&1; then
+            echo "Tag $TAG already exists - skipping."
+          else
+            git tag "$TAG" -m "ClawMetry ${{ steps.pypi.outputs.version }}"
+            git push origin "$TAG"
+            echo "Created and pushed tag $TAG"
+          fi

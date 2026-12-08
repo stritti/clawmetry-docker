@@ -138,10 +138,12 @@ The included [`openclaw.sh`](openclaw.sh) wrapper lets you call any `openclaw` s
 curl -fsSL https://raw.githubusercontent.com/stritti/clawmetry-docker/main/install.sh | bash
 ```
 
-For a reproducible install, pin a release tag instead of `main`:
+For a reproducible install, pin a release tag instead of `main`. Tags are
+automatically created as `v<x.y.z>` matching the ClawMetry PyPI version on every
+release, so the repo version always stays in sync with ClawMetry:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/stritti/clawmetry-docker/main/install.sh | OPENCLAW_BRANCH=<tag> bash
+curl -fsSL https://raw.githubusercontent.com/stritti/clawmetry-docker/main/install.sh | OPENCLAW_BRANCH=v0.12.942 bash
 ```
 
 **Manual install:**
@@ -201,10 +203,11 @@ openclaw dashboard --no-open
 
 ### Available tags
 
-The same tags are published to both registries:
+The same tags are published to both registries, and a matching git tag
+`v<x.y.z>` is pushed to this repository automatically on every release:
 
 - `latest` — latest clawmetry release
-- `x.y.z` — specific clawmetry version (e.g. `0.12.942`)
+- `x.y.z` — specific clawmetry version (e.g. `0.12.942`, git tag `v0.12.942`)
 
 **Docker Hub:** `stritti/clawmetry:<tag>`
 
